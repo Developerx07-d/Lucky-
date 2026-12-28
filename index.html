@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura — Anime Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+</head>
+<body data-theme="neon">
+  <!-- Ambient background layers -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Top navigation -->
+  <header class="topbar glass">
+    <div class="brand" id="brandBtn">
+      <span class="brand-logo">🌸</span>
+      <span class="brand-name">Sakura</span>
+      <span class="brand-sub">anime social</span>
+    </div>
+
+    <div class="search">
+      <span class="search-ico">🔍</span>
+      <input id="searchInput" type="text" placeholder="Search anime, #tags, otaku…" autocomplete="off" />
+      <button class="search-clear" id="searchClear" title="Clear">✕</button>
+    </div>
+
+    <nav class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="Change theme">🎨</button>
+      <button class="icon-btn" id="soundBtn" title="Toggle sound">🔊</button>
+      <button class="icon-btn" id="createBtn" title="New post">➕</button>
+      <button class="me" id="meBtn" title="Your profile">
+        <span class="me-ava">🦊</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main layout -->
+  <main class="layout">
+    <!-- Stories -->
+    <section class="stories glass" aria-label="Stories">
+      <div class="stories-track" id="storiesTrack"></div>
+    </section>
+
+    <!-- Genre filter chips -->
+    <section class="chips" id="chips" aria-label="Genres"></section>
+
+    <!-- Feed -->
+    <section class="feed" id="feed" aria-label="Feed"></section>
+
+    <div class="feed-end" id="feedEnd">
+      <span>🌸</span> You’re all caught up · ありがとう
+    </div>
+  </main>
+
+  <!-- Bottom mobile nav -->
+  <nav class="bottombar glass">
+    <button class="bnav active" data-tab="home">🏠<span>Home</span></button>
+    <button class="bnav" data-tab="explore">🧭<span>Explore</span></button>
+    <button class="bnav bnav-plus" data-tab="create" id="createBtn2">➕</button>
+    <button class="bnav" data-tab="notif">💬<span>Chat</span></button>
+    <button class="bnav" data-tab="profile" id="meBtn2">🦊<span>Me</span></button>
+  </nav>
+
+  <!-- Story viewer -->
+  <div class="story-viewer hidden" id="storyViewer" aria-hidden="true">
+    <div class="sv-progress" id="svProgress"></div>
+    <button class="sv-close" id="svClose">✕</button>
+    <button class="sv-nav sv-prev" id="svPrev">‹</button>
+    <button class="sv-nav sv-next" id="svNext">›</button>
+    <div class="sv-stage" id="svStage"></div>
+  </div>
+
+  <!-- Profile drawer -->
+  <div class="drawer hidden" id="profileDrawer">
+    <div class="drawer-scrim" id="profileScrim"></div>
+    <aside class="drawer-panel glass" id="profilePanel"></aside>
+  </div>
+
+  <!-- Create post modal -->
+  <div class="modal hidden" id="createModal">
+    <div class="modal-scrim" id="createScrim"></div>
+    <div class="modal-card glass" id="createCard">
+      <button class="modal-close" id="createClose">✕</button>
+      <h2 class="modal-title">✨ New Post</h2>
+      <form id="createForm" class="create-form">
+        <div class="create-preview" id="createPreview">🌀</div>
+        <div class="field">
+          <label>Pick your vibe</label>
+          <div class="emoji-row" id="emojiRow"></div>
+        </div>
+        <div class="field">
+          <label for="cpCaption">Caption</label>
+          <textarea id="cpCaption" maxlength="180" placeholder="Say something senpai…"></textarea>
+        </div>
+        <div class="field two">
+          <div>
+            <label for="cpAnime">Anime / Series</label>
+            <input id="cpAnime" type="text" placeholder="e.g. Jujutsu Kaisen" />
+          </div>
+          <div>
+            <label for="cpGenre">Genre</label>
+            <select id="cpGenre"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cpTags">Tags (comma separated)</label>
+          <input id="cpTags" type="text" placeholder="#shonen, #gojo, #wednesday" />
+        </div>
+        <button type="submit" class="btn-primary">Post to feed 🌸</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Comment sheet (per post) -->
+  <div class="modal hidden" id="commentModal">
+    <div class="modal-scrim" id="commentScrim"></div>
+    <div class="comment-sheet glass" id="commentSheet"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
